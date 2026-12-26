@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f5f3ec">
+  <meta name="description" content="TH Severance Pay 6-Tier — offline calculator for Thailand Labor Protection Act statutory severance pay (30 to 400 days) and 400-day / 600,000 THB tax exemption.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="TH Severance Pay 6-Tier">
+  <meta property="og:description" content="Calculate Thailand's 6-tier statutory severance pay (LPA §118) and 400-day / ฿600,000 PIT exemption offline.">
+  <title>TH Severance Pay 6-Tier</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./calc.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main>
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <strong id="appTitle">TH Severance Pay 6-Tier</strong>
+          <span class="region-badge" data-text="regionBadge">TH Only</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <select id="language" aria-label="Language"></select>
+        <button id="help" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <section class="card hero-card" aria-live="polite">
+      <div class="hero-head">
+        <span class="label" data-text="heroLabel">Statutory Severance Pay (Gross)</span>
+        <div class="pill-group">
+          <span id="tierPill" class="tier-pill">Tier 4 · 240 days</span>
+          <span id="taxPill" class="status-pill" data-status="taxFree">100% PIT Exempt</span>
+        </div>
+      </div>
+      <div class="hero-metric">
+        <output id="severanceValue" dir="ltr">฿360,000</output>
+        <span id="subMetric" class="sub-metric">240 days (8.0 mo) · ฿1,500/day</span>
+      </div>
+      <div class="hero-foot">
+        <div class="foot-pair">
+          <span class="muted" data-text="heroExemptLabel">Tax-Exempt (PIT)</span>
+          <strong id="heroExemptVal" class="num accent-text" dir="ltr">฿360,000</strong>
+        </div>
+        <div class="foot-pair foot-right">
+          <span class="muted" data-text="heroTaxableLabel">Taxable Excess</span>
+          <strong id="heroTaxableVal" class="num" dir="ltr">฿0</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="card controls-card">
+      <div class="field">
+        <span class="label" data-text="wageModeLabel">Wage basis</span>
+        <div class="mode-row" role="group">
+          <button type="button" class="mode-btn" data-wage-mode="monthly" data-text="wageModeMonthly">Monthly salary (÷30)</button>
+          <button type="button" class="mode-btn" data-wage-mode="daily" data-text="wageModeDaily">Daily wage</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label id="wageLabel" for="wage" class="label" data-text="wageLabelMonthly">Last monthly wage (THB)</label>
+        <div class="stepper">
+          <button id="wageDown" type="button" aria-label="Decrease wage">−5,000</button>
+          <input id="wage" type="number" inputmode="numeric" min="1000" max="2000000" step="500" value="45000">
+          <button id="wageUp" type="button" aria-label="Increase wage">+5,000</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="label" data-text="inputModeLabel">Service tenure mode</span>
+        <div class="mode-row" role="group">
+          <button type="button" class="mode-btn" data-input-mode="tier" data-text="inputModeTier">Quick 6 tiers</button>
+          <button type="button" class="mode-btn" data-input-mode="dates" data-text="inputModeDates">Exact start / end dates</button>
+        </div>
+      </div>
+
+      <div id="tierPanel" class="field">
+        <span class="label" data-text="tierGridLabel">Select LPA §118 statutory tier</span>
+        <div class="tier-grid" role="group">
+          <button type="button" class="seg-btn" data-tier="1">
+            <strong data-text="tier1Range">120d – &lt;1y</strong>
+            <small data-tier-days="1">30d</small>
+          </button>
+          <button type="button" class="seg-btn" data-tier="2">
+            <strong data-text="tier2Range">1y – &lt;3y</strong>
+            <small data-tier-days="2">90d</small>
+          </button>
+          <button type="button" class="seg-btn" data-tier="3">
+            <strong data-text="tier3Range">3y – &lt;6y</strong>
+            <small data-tier-days="3">180d</small>
+          </button>
+          <button type="button" class="seg-btn" data-tier="4">
+            <strong data-text="tier4Range">6y – &lt;10y</strong>
+            <small data-tier-days="4">240d</small>
+          </button>
+          <button type="button" class="seg-btn" data-tier="5">
+            <strong data-text="tier5Range">10y – &lt;20y</strong>
+            <small data-tier-days="5">300d</small>
+          </button>
+          <button type="button" class="seg-btn" data-tier="6">
+            <strong data-text="tier6Range">20y+</strong>
+            <small data-tier-days="6">400d</small>
+          </button>
+        </div>
+      </div>
+
+      <div id="datesPanel" class="field" hidden>
+        <div class="date-grid">
+          <div class="field">
+            <label for="startDate" class="label" data-text="startDateLabel">Start date</label>
+            <input id="startDate" type="date" value="2020-01-01">
+          </div>
+          <div class="field">
+            <label for="endDate" class="label" data-text="endDateLabel">Last working day</label>
+            <input id="endDate" type="date" value="2026-12-31">
+          </div>
+        </div>
+        <div class="tenure-readout">
+          <span id="tenureSummary" class="num"></span>
+          <small id="nextTierHint" class="muted num"></small>
+        </div>
+      </div>
+    </section>
+
+    <section class="card chart-card">
+      <div class="chart-head">
+        <h2 class="chart-title" data-text="chartTitle">6-Tier Statutory Ladder &amp; PIT Cap</h2>
+        <div class="legend" dir="ltr">
+          <span class="leg-item"><i class="swatch swatch-exempt"></i><span data-text="chartLegendExempt">Tax-exempt</span></span>
+          <span class="leg-item"><i class="swatch swatch-taxable"></i><span data-text="chartLegendTaxable">Taxable excess</span></span>
+          <span class="leg-item"><i class="swatch swatch-cap"></i><span id="legendCapText">฿600k PIT cap</span></span>
+        </div>
+      </div>
+
+      <div class="svg-wrap">
+        <svg id="tierSvg" viewBox="0 0 640 228" role="img" aria-label="6-tier statutory severance ladder chart"></svg>
+      </div>
+
+      <div class="breakdown-grid">
+        <div class="bd-cell">
+          <span data-text="bdDaily">Daily wage</span>
+          <strong id="bdDaily" class="num" dir="ltr">฿0</strong>
+        </div>
+        <div class="bd-cell">
+          <span data-text="bdDays">Severance days</span>
+          <strong id="bdDays" class="num" dir="ltr">0 d</strong>
+        </div>
+        <div class="bd-cell">
+          <span data-text="bdExemptCap">PIT exempt limit</span>
+          <strong id="bdExemptCap" class="num accent-text" dir="ltr">฿0</strong>
+        </div>
+        <div class="bd-cell">
+          <span data-text="bdTaxable">Taxable excess</span>
+          <strong id="bdTaxable" class="num" dir="ltr">฿0</strong>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button id="copySummary" type="button" class="btn-secondary">
+          <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span data-text="copySummary">Copy summary</span>
+        </button>
+        <button id="resetBtn" type="button" class="btn-ghost" data-text="reset">Reset</button>
+      </div>
+      <p id="disclaimerShort" class="disclaimer" data-text="disclaimerShort"></p>
+    </section>
+  </main>
+
+  <dialog aria-labelledby="guide">
+    <form method="dialog">
+      <h2 id="guide" data-text="help">Help &amp; Rules</h2>
+      <button id="close" aria-label="Close">×</button>
+    </form>
+
+    <button id="share" type="button" class="share-btn">
+      <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+      <span data-text="share">Share this calculator</span>
+    </button>
+
+    <section class="help-section">
+      <h3 data-text="taxRuleHeading">PIT Tax Exemption Basis</h3>
+      <div class="rule-list" role="group">
+        <button type="button" class="rule-btn" data-tax-rule="reform2024" data-text="taxRuleReform">2024+ Reform (400d / ฿600k)</button>
+        <button type="button" class="rule-btn" data-tax-rule="legacy1998" data-text="taxRuleLegacy">Legacy Rule (300d / ฿300k)</button>
+      </div>
+      <h3 data-text="termTypeHeading">Termination Type (PIT Eligibility)</h3>
+      <div class="rule-list" role="group">
+        <button type="button" class="rule-btn" data-term-type="involuntary" data-text="termTypeInvoluntary">Involuntary dismissal</button>
+        <button type="button" class="rule-btn" data-term-type="retirement" data-text="termTypeRetirement">Retirement / fixed-term</button>
+      </div>
+      <p data-text="taxRuleNote"></p>
+    </section>
+
+    <section class="help-section">
+      <h3 data-text="regionHeading">Applicable Region &amp; Disclaimer</h3>
+      <p data-text="regionNotice"></p>
+    </section>
+
+    <!-- web:install -->
+    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
+    <p data-text="browserUpdates"></p>
+    <span id="updateStatus" role="status"></span>
+    <a id="offline" href="./offline.html" download="th-severance-pay.html">
+      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+    </a>
+    <p data-text="downloadHelp"></p>
+    <details id="versions">
+      <summary data-text="pastTitle">Version history</summary>
+      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+      <p data-text="pastHint"></p>
+      <p id="versionNotice" role="status" hidden></p>
+      <ul id="pastVersions"></ul>
+      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
+    </details>
+    <h3>iPhone / iPad</h3>
+    <p data-text="installApple"></p>
+    <h3>Android</h3>
+    <p data-text="installAndroid"></p>
+    <!-- /web:install -->
+
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">More apps by TaiOne ↗</a>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=th-severance-pay&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
+      </div>
+    </footer>
+  </dialog>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" hidden data-text="undo">Undo</button>
+  </div>
+</body>
+</html>

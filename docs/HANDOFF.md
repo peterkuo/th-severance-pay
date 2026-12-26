@@ -1,0 +1,46 @@
+# th-severance-pay 接手紀錄
+
+## 專案定位與地區標記
+- **產品名稱**：TH Severance Pay 6-Tier（中文：泰國法定遣散費 6 級試算 / 泰文：คำนวณค่าชดเชยเลิกจ้าง 6 ระดับ）
+- **Slug / Repo（預計）**：`th-severance-pay` / `peterkuo/th-severance-pay`
+- **地區分類**：**(A) 類硬法規／硬格式地區限定 App**，ISO 3166-1 alpha-2 地區代碼：**`TH`**（公開清單 `webApps` 標記 `data-region="TH"`）。
+- **語系政策**：依 `webapp-kit/languages.md` (A) 類規則，Beta 期產品內文 UI 支援 `th` + `en`（其餘首選語系自動回退 `en`）；`tools/directory-names.json` 已填齊全部 18 語系簡短在地名稱並註明適用泰國（TH）。
+- **目前版本**：`v001 · Beta`（`version.js` 為 `v001`，頁首純文字低調顯示 `v001 · Beta by TaiOne`）。
+
+## 預覽編號與離線單檔
+- 執行 `node tools/icons.mjs` 產生圖示、`node tools/prepare-preview.mjs` 確認 `v001` 並建置 `offline.html`。
+- `offline.html` 為單檔零 CDN 離線包，保留 `#moreApps`（`https://peterkuo.github.io/webApps/`）與 `#feedback`（`https://peterkuo.github.io/webApps/feedback/`）精確白名單，含完整 MIT License。
+
+## 本機預覽、測試與共用庫閘門指令
+```sh
+node tools/icons.mjs
+node tools/prepare-preview.mjs
+node --test tools/verify.mjs
+node tools/preview.mjs
+```
+共用庫品質閘門：
+```sh
+node C:\projects\webApp\webapp-kit\tools\stability-lint.mjs th-severance-pay --strict
+node C:\projects\webApp\webapp-kit\tools\stability-smoke.mjs th-severance-pay
+```
+
+## GitHub 建倉與發布狀態（GH 單線解耦）
+- **狀態**：已完成本機獨立 Git 初始化（`main` 分支）、完整驗收與乾淨提交，並登記 Local 測試清單（`catalog.mjs --add`）。
+- **待辦**：**待 GH 發布員統一建倉、推送 `origin/main`、啟用 GitHub Pages（`https://peterkuo.github.io/th-severance-pay/`）並投遞 `directory-queue`（標註 `data-region="TH"` 與 `Beta` 標籤）**。
+
+## 已測項目與結果
+- `node tools/icons.mjs`：PASS（產出 `icons/app-180.png`、`app-192.png`、`app-512.png`）
+- `node tools/prepare-preview.mjs`：PASS（`v001`，同步產出 `offline.html`）
+- `node --test tools/verify.mjs`：19/19 PASS（含 `calc.js` LPA §118 6 級與 119d/120d/1y/20y 日曆邊界、400d/600k 免稅上限與退休排除測試、`(A)` 類 `th`+`en` 語系回退、18 語 `directory-names.json`、雙導流 `#moreApps`+`#share` 位置與離線白名單、SW 一致性）
+- `node C:\projects\webApp\webapp-kit\tools\stability-lint.mjs th-severance-pay --strict`：PASS（0 error(s), 0 warn(s)）
+- `node C:\projects\webApp\webapp-kit\tools\stability-smoke.mjs th-severance-pay`（受 `concurrency-gate.mjs` 槽位保護執行）：PASS（5/5 gates：clean-load、corrupt-storage、viewports-overflow、offline-mode、rapid-clicks）
+
+## 免責與法規常數依據
+- 主畫面結果區與「？」說明頁均明示「僅供本機試算參考，非正式法律／稅務／財務意見」。
+- 法規依據（2025–2026 年度）：
+  1. Thailand Labour Protection Act B.E. 2541 (1998) & Amendment (No. 7) B.E. 2562 (2019), Section 118：120d–<1y = 30d、1y–<3y = 90d、3y–<6y = 180d、6y–<10y = 240d、10y–<20y = 300d、20y+ = 400d；月薪 ÷ 30 換算日薪率（Section 68）。
+  2. Thai Revenue Department Ministerial Regulation No. 394 (B.E. 2567 / 2024)：非自願解雇法定遣散費免徵個人所得稅上限為 400 天工資且不超過 600,000 THB（取較低者；自 2023 課稅年度起適用）；退休與定期契約期滿不適用此免稅條款（「？」內亦提供舊制 300 天 / 300,000 THB 對照）。
+
+## 已知限制與下一步
+- 本試算不含「預告期代通知金（Payment in Lieu of Advance Notice）」與「未休年假折現」，已於「？」說明頁註記。
+- 待轉正（移除 `Beta`）前補齊全 18 語系 UI 翻譯、5 角色黑盒假人驗貨（Persona QA）與實機 Safari / Chrome 安裝測試。
