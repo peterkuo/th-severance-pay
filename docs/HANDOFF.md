@@ -44,3 +44,5 @@ node C:\projects\webApp\webapp-kit\tools\stability-smoke.mjs th-severance-pay
 ## 已知限制與下一步
 - 本試算不含「預告期代通知金（Payment in Lieu of Advance Notice）」與「未休年假折現」，已於「？」說明頁註記。
 - 待轉正（移除 `Beta`）前補齊全 18 語系 UI 翻譯、5 角色黑盒假人驗貨（Persona QA）與實機 Safari / Chrome 安裝測試。
+
+- 2026-12-27 (v001): 依 R105/R154 補齊 `[hidden] { display: none !important; }` / `#toast:not(:popover-open):not(.show)` 防護，`stability-lint` 0 錯誤與 `stability-smoke` 8/8 通過。
