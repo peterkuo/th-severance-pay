@@ -91,7 +91,22 @@ function formatCompactThb(amount) {
   return '฿' + Math.round(amount);
 }
 
+function updateLawNotice() {
+  const banner = el('lawWarning');
+  banner.hidden = !needsLawReview();
+  banner.textContent = currentLang() === 'en'
+    ? 'Review due. Check the latest official guidance before using these estimates.'
+    : 'ถึงเวลาทบทวนข้อมูล โปรดตรวจสอบประกาศล่าสุดของทางการก่อนใช้ผลคำนวณ';
+  for (const node of document.querySelectorAll('.law-source')) {
+    node.textContent = LAW_META.taxYear + ' · ' + LAW_META.authority;
+    node.title = LAW_META.officialUrl;
+  }
+}
+document.addEventListener('visibilitychange', updateLawNotice);
+window.addEventListener('pageshow', updateLawNotice);
+
 function translate() {
+  updateLawNotice();
   const code = currentLang();
   const t = messages[code];
   document.documentElement.lang = code;
@@ -333,9 +348,10 @@ function render() {
   el('wageUp').textContent = '+' + stepDelta.toLocaleString('en-US');
 
   const wageInput = el('wage');
-  wageInput.min = isMonthly ? '1000' : '100';
-  wageInput.max = isMonthly ? '2000000' : '100000';
-  wageInput.step = isMonthly ? '500' : '50';
+  wageInput.min = isMonthly ? '1000' : '33.33';
+  wageInput.max = isMonthly ? '3000000' : '100000';
+  wageInput.step = '0.01';
+  if (state.monthlyBasis) el('wageLabel').textContent += ' ≈ (' + state.monthlyBasis.toLocaleString('en-US') + ' ÷ 30)';
   if (document.activeElement !== wageInput) wageInput.value = String(state.wage);
 
   // Active button states
@@ -369,6 +385,13 @@ function render() {
   if (document.activeElement !== startInput) startInput.value = state.startDate;
   if (document.activeElement !== endInput) endInput.value = state.endDate;
 
+  const badWage = !wageInput.validity.valid;
+  el('wageError').hidden = !badWage;
+  const incomplete = badWage || (showDates && !result.tenure?.valid);
+  document.querySelector('.hero-card').hidden = incomplete;
+  document.querySelector('.chart-card').hidden = incomplete;
+  el('copySummary').disabled = incomplete;
+  endInput.setAttribute('aria-invalid', String(showDates && !result.tenure?.valid));
   if (showDates && result.tenure) {
     if (!result.tenure.valid) {
       el('tenureSummary').textContent = t.tenureInvalid;
@@ -400,15 +423,15 @@ function render() {
   renderLadderChart(result);
 }
 
+// Switching display units alone must not compound whole-baht rounding.
 // Event wiring
 for (const btn of document.querySelectorAll('[data-wage-mode]')) {
   btn.onclick = () => {
     const nextMode = btn.dataset.wageMode;
     if (nextMode === state.wageMode) return;
-    const convertedWage = nextMode === 'daily'
-      ? Math.round(state.wage / 30)
-      : Math.round(state.wage * 30);
-    state = normalizeConfig({ ...state, wageMode: nextMode, wage: convertedWage });
+    const basis = state.wageMode === 'monthly' ? state.wage : state.monthlyBasis ?? state.wage * 30;
+    state = normalizeConfig({ ...state, wageMode: nextMode, monthlyBasis: basis,
+      wage: nextMode === 'daily' ? basis / 30 : basis });
     saveState();
     render();
   };
@@ -442,7 +465,7 @@ el('tierSvg').onclick = e => {
 };
 
 function updateWage(next) {
-  state = normalizeConfig({ ...state, wage: next });
+  state = normalizeConfig({ ...state, wage: next, monthlyBasis: null });
   saveState();
   render();
 }
@@ -456,20 +479,22 @@ el('wageUp').onclick = () => {
   updateWage(state.wage + delta);
 };
 el('wage').oninput = () => {
+  if (!el('wage').validity.valid) {
+    el('wageError').textContent = el('wage').min + '–' + el('wage').max + ' THB';
+    render();
+    return;
+  }
   const v = Number(el('wage').value);
-  const min = state.wageMode === 'monthly' ? 1000 : 100;
+  const min = state.wageMode === 'monthly' ? 1000 : 33.33;
   if (Number.isFinite(v) && v >= min) updateWage(v);
 };
-el('wage').onblur = () => { el('wage').value = String(state.wage); };
 
-el('startDate').onchange = () => {
-  if (!el('startDate').value) return;
+el('startDate').oninput = () => {
   state = normalizeConfig({ ...state, startDate: el('startDate').value });
   saveState();
   render();
 };
-el('endDate').onchange = () => {
-  if (!el('endDate').value) return;
+el('endDate').oninput = () => {
   state = normalizeConfig({ ...state, endDate: el('endDate').value });
   saveState();
   render();

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html data-region="TH" lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -39,10 +39,10 @@
         </span>
       </div>
       <div class="top-actions">
-        <select id="language" aria-label="Language"></select>
         <button id="help" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
       </div>
     </header>
+    <p id="lawWarning" role="status" hidden></p>
 
     <section class="card hero-card" aria-live="polite">
       <div class="hero-head">
@@ -81,9 +81,10 @@
         <label id="wageLabel" for="wage" class="label" data-text="wageLabelMonthly">Last monthly wage (THB)</label>
         <div class="stepper">
           <button id="wageDown" type="button" aria-label="Decrease wage">−5,000</button>
-          <input id="wage" type="number" inputmode="numeric" min="1000" max="2000000" step="500" value="45000">
+          <input size="1" id="wage" required type="number" inputmode="numeric" min="1000" max="2000000" step="500" value="45000">
           <button id="wageUp" type="button" aria-label="Increase wage">+5,000</button>
         </div>
+        <small role="alert" id="wageError" hidden></small>
       </div>
 
       <div class="field">
@@ -128,15 +129,15 @@
         <div class="date-grid">
           <div class="field">
             <label for="startDate" class="label" data-text="startDateLabel">Start date</label>
-            <input id="startDate" type="date" value="2020-01-01">
+            <input size="1" id="startDate" type="date" value="2020-01-01">
           </div>
           <div class="field">
             <label for="endDate" class="label" data-text="endDateLabel">Last working day</label>
-            <input id="endDate" type="date" value="2026-12-31">
+            <input size="1" id="endDate" type="date" value="2026-12-31">
           </div>
         </div>
         <div class="tenure-readout">
-          <span id="tenureSummary" class="num"></span>
+          <span id="tenureSummary" role="status" class="num"></span>
           <small id="nextTierHint" class="muted num"></small>
         </div>
       </div>
@@ -183,6 +184,7 @@
         <button id="resetBtn" type="button" class="btn-ghost" data-text="reset">Reset</button>
       </div>
       <p id="disclaimerShort" class="disclaimer" data-text="disclaimerShort"></p>
+      <small class="law-source"></small>
     </section>
   </main>
 
@@ -191,6 +193,7 @@
       <h2 id="guide" data-text="help">Help &amp; Rules</h2>
       <button id="close" aria-label="Close">×</button>
     </form>
+    <select id="language" aria-label="Language"></select>
 
     <button id="share" type="button" class="share-btn">
       <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
@@ -214,6 +217,7 @@
     <section class="help-section">
       <h3 data-text="regionHeading">Applicable Region &amp; Disclaimer</h3>
       <p data-text="regionNotice"></p>
+      <small class="law-source"></small>
     </section>
 
     <!-- web:install -->

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html data-region="TH" lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -35,12 +35,12 @@
 * { box-sizing: border-box }
 
 /* Keep the backdrop full-bleed and the header below the upper blur. */
-:root { --top-gap: 40px }
+:root { --top-gap: 16px }
 @supports (height: 1svh) {
-  :root { --top-gap: clamp(40px, 6svh, 72px) }
+  :root { --top-gap: clamp(12px, 2svh, 24px) }
 }
 @media (max-height: 500px) {
-  :root { --top-gap: 28px }
+  :root { --top-gap: 10px }
 }
 
 body {
@@ -49,6 +49,7 @@ body {
   min-height: 100vh;
   min-height: 100dvh;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: center;
 }
 
@@ -56,6 +57,7 @@ main {
   width: min(100%, 48rem);
   min-width: 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
   align-content: start;
 }
@@ -146,6 +148,7 @@ button:active { filter: brightness(0.92) }
   border-radius: var(--radius);
   padding: 14px 16px;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
   min-width: 0;
 }
@@ -240,6 +243,7 @@ button:active { filter: brightness(0.92) }
 
 .field {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 6px;
   min-width: 0;
 }
@@ -417,6 +421,7 @@ button:active { filter: brightness(0.92) }
   border-radius: 10px;
   padding: 8px 10px;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 2px;
 }
 
@@ -519,6 +524,7 @@ p { margin-top: .25rem }
 
 .rule-list {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 6px;
   margin-block: 8px;
 }
@@ -611,6 +617,42 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere }
     scroll-behavior: auto !important;
   }
 }
+
+#lawWarning {
+  margin: 0;
+  padding: 8px 12px;
+  color: #644607;
+  background: #fff2bf;
+  border-radius: 10px;
+  font-size: .9rem;
+}
+.law-source { color: var(--muted); font-size: .78rem; overflow-wrap: anywhere }
+dialog #language { width: 100%; margin-block: 6px }
+input, output, .num { min-width: 0; font-variant-numeric: tabular-nums }
+output, .num { overflow-wrap: anywhere }
+.topbar { flex-wrap: nowrap }
+.brand { flex: 1 }
+@media (max-width: 600px) {
+  :root { --top-gap: 10px }
+  .title-row { gap: 4px; flex-wrap: nowrap }
+  .title-row strong { font-size: clamp(.87rem, 4vw, 1rem); line-height: 1.15 }
+  .region-badge { display: none }
+  .card { padding: 12px; gap: 9px }
+}
+@media (min-width: 980px) {
+  main {
+    width: min(100%, 73rem);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+  .topbar, #lawWarning, .mode-tabs { grid-column: 1 / -1 }
+  .hero-card { grid-column: 1 }
+  .controls-card { grid-column: 1 }
+  main > section.card:last-of-type { grid-column: 2; grid-row: 3 / span 2 }
+  #lawWarning[hidden] ~ section.card:last-of-type { grid-row: 2 / span 2 }
+}
+
+#endDate[aria-invalid=true] { outline: 2px solid #96301b }
 </style>
 </head>
 <body>
@@ -628,10 +670,10 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere }
         </span>
       </div>
       <div class="top-actions">
-        <select id="language" aria-label="Language"></select>
         <button id="help" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
       </div>
     </header>
+    <p id="lawWarning" role="status" hidden></p>
 
     <section class="card hero-card" aria-live="polite">
       <div class="hero-head">
@@ -670,9 +712,10 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere }
         <label id="wageLabel" for="wage" class="label" data-text="wageLabelMonthly">Last monthly wage (THB)</label>
         <div class="stepper">
           <button id="wageDown" type="button" aria-label="Decrease wage">−5,000</button>
-          <input id="wage" type="number" inputmode="numeric" min="1000" max="2000000" step="500" value="45000">
+          <input size="1" id="wage" required type="number" inputmode="numeric" min="1000" max="2000000" step="500" value="45000">
           <button id="wageUp" type="button" aria-label="Increase wage">+5,000</button>
         </div>
+        <small role="alert" id="wageError" hidden></small>
       </div>
 
       <div class="field">
@@ -717,15 +760,15 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere }
         <div class="date-grid">
           <div class="field">
             <label for="startDate" class="label" data-text="startDateLabel">Start date</label>
-            <input id="startDate" type="date" value="2020-01-01">
+            <input size="1" id="startDate" type="date" value="2020-01-01">
           </div>
           <div class="field">
             <label for="endDate" class="label" data-text="endDateLabel">Last working day</label>
-            <input id="endDate" type="date" value="2026-12-31">
+            <input size="1" id="endDate" type="date" value="2026-12-31">
           </div>
         </div>
         <div class="tenure-readout">
-          <span id="tenureSummary" class="num"></span>
+          <span id="tenureSummary" role="status" class="num"></span>
           <small id="nextTierHint" class="muted num"></small>
         </div>
       </div>
@@ -772,6 +815,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere }
         <button id="resetBtn" type="button" class="btn-ghost" data-text="reset">Reset</button>
       </div>
       <p id="disclaimerShort" class="disclaimer" data-text="disclaimerShort"></p>
+      <small class="law-source"></small>
     </section>
   </main>
 
@@ -780,6 +824,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere }
       <h2 id="guide" data-text="help">Help &amp; Rules</h2>
       <button id="close" aria-label="Close">×</button>
     </form>
+    <select id="language" aria-label="Language"></select>
 
     <button id="share" type="button" class="share-btn">
       <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
@@ -803,6 +848,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere }
     <section class="help-section">
       <h3 data-text="regionHeading">Applicable Region &amp; Disclaimer</h3>
       <p data-text="regionNotice"></p>
+      <small class="law-source"></small>
     </section>
 
     <p data-text="fixedVersion"></p>
@@ -890,7 +936,7 @@ const messages = {
     "startDateLabel": "Start date",
     "endDateLabel": "Last working day",
     "tenureSummary": "Tenure: {y}y {m}m {d}d ({total} days)",
-    "tenureInvalid": "End date must be on or after start date.",
+    "tenureInvalid": "Enter both dates. End date must be on or after start date.",
     "nextTierHint": "{days} days until Tier {next} ({nextPay}d)",
     "maxTierHint": "Maximum statutory tier (400 days) reached.",
     "chartTitle": "6-Tier Statutory Ladder & PIT Cap",
@@ -984,7 +1030,7 @@ const messages = {
     "startDateLabel": "วันเริ่มงาน",
     "endDateLabel": "วันทำงานวันสุดท้าย",
     "tenureSummary": "อายุงาน: {y} ปี {m} เดือน {d} วัน ({total} วัน)",
-    "tenureInvalid": "วันสิ้นสุดต้องไม่น้อยกว่าวันเริ่มงาน",
+    "tenureInvalid": "กรอกวันที่ทั้งสองช่อง วันสิ้นสุดต้องไม่น้อยกว่าวันเริ่มงาน",
     "nextTierHint": "อีก {days} วัน จะถึงระดับ {next} ({nextPay} วัน)",
     "maxTierHint": "ถึงระดับค่าชดเชยสูงสุดตามกฎหมายแล้ว (400 วัน)",
     "chartTitle": "ตารางขั้นบันได 6 ระดับ & เพดานยกเว้นภาษี",
@@ -1055,6 +1101,21 @@ if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, d
 </script>
 <script>
 'use strict';
+
+// Annual review is a maintenance checkpoint, not a statutory sunset.
+const LAW_META = Object.freeze({
+  region: 'TH',
+  taxYear: 2026,
+  effectiveFrom: '2023-01-01',
+  reviewDue: '2026-12-31',
+  authority: "กรมสรรพากร · 394",
+  officialUrl: 'https://www.rd.go.th/2502.html'
+});
+
+function needsLawReview(now = new Date()) {
+  // Both jurisdictions use UTC+7, including at the year boundary.
+  return new Date(now.getTime() + 7 * 3600000).toISOString().slice(0, 10) > LAW_META.reviewDue;
+}
 
 // Thailand Labour Protection Act B.E. 2541 (as amended B.E. 2562) Section 118: 6 statutory tiers.
 const SEVERANCE_TIERS = Object.freeze([
@@ -1164,17 +1225,17 @@ function computeCalendarTenure(startIso, endIso) {
 function normalizeConfig(raw = {}) {
   const wageMode = raw.wageMode === 'daily' ? 'daily' : 'monthly';
   const defaultWage = wageMode === 'daily' ? 1500 : 45000;
-  const maxWage = wageMode === 'daily' ? 100000 : 2000000;
-  const minWage = wageMode === 'daily' ? 100 : 1000;
+  const maxWage = wageMode === 'daily' ? 100000 : 3000000;
+  const minWage = wageMode === 'daily' ? 33.33 : 1000;
   const wageRaw = Number(raw.wage);
-  const wage = Number.isFinite(wageRaw) ? Math.min(maxWage, Math.max(minWage, Math.round(wageRaw))) : defaultWage;
+  const wage = Number.isFinite(wageRaw) ? Math.min(maxWage, Math.max(minWage, Math.round(wageRaw * 100) / 100)) : defaultWage;
 
   const inputMode = raw.inputMode === 'dates' ? 'dates' : 'tier';
   const selectedTierRaw = Number(raw.selectedTier);
   const selectedTier = Number.isInteger(selectedTierRaw) && selectedTierRaw >= 1 && selectedTierRaw <= 6 ? selectedTierRaw : 4;
 
-  const startDate = parseIsoDateUTC(raw.startDate) ? raw.startDate : '2020-01-01';
-  const endDate = parseIsoDateUTC(raw.endDate) ? raw.endDate : '2026-12-31';
+  const startDate = raw.startDate === undefined ? '2020-01-01' : parseIsoDateUTC(raw.startDate) ? raw.startDate : '';
+  const endDate = raw.endDate === undefined ? '2026-12-31' : parseIsoDateUTC(raw.endDate) ? raw.endDate : '';
 
   const taxRule = raw.taxRule === 'legacy1998' ? 'legacy1998' : 'reform2024';
   const terminationType = raw.terminationType === 'retirement' ? 'retirement' : 'involuntary';
@@ -1182,6 +1243,10 @@ function normalizeConfig(raw = {}) {
   return {
     schemaVersion: 1,
     wageMode,
+    // Keep the exact monthly basis while the daily field shows rounded satang.
+    monthlyBasis: wageMode === 'daily' && Number.isFinite(raw.monthlyBasis)
+      && Math.round(raw.monthlyBasis / 30 * 100) === Math.round(wage * 100)
+      ? raw.monthlyBasis : null,
     wage,
     inputMode,
     selectedTier,
@@ -1194,7 +1259,7 @@ function normalizeConfig(raw = {}) {
 
 function evaluateSeverance(rawConfig = {}) {
   const config = normalizeConfig(rawConfig);
-  const dailyWage = config.wageMode === 'monthly' ? config.wage / 30 : config.wage;
+  const dailyWage = config.wageMode === 'monthly' ? config.wage / 30 : (config.monthlyBasis ? config.monthlyBasis / 30 : config.wage);
   const rule = TAX_RULES[config.taxRule];
   const exemptCapThb = Math.min(dailyWage * rule.capDays, rule.capThb);
 
@@ -1258,6 +1323,7 @@ function evaluateSeverance(rawConfig = {}) {
 
 if (typeof module !== 'undefined') {
   module.exports = {
+    LAW_META, needsLawReview,
     SEVERANCE_TIERS,
     TAX_RULES,
     computeCalendarTenure,
@@ -1360,7 +1426,22 @@ function formatCompactThb(amount) {
   return '฿' + Math.round(amount);
 }
 
+function updateLawNotice() {
+  const banner = el('lawWarning');
+  banner.hidden = !needsLawReview();
+  banner.textContent = currentLang() === 'en'
+    ? 'Review due. Check the latest official guidance before using these estimates.'
+    : 'ถึงเวลาทบทวนข้อมูล โปรดตรวจสอบประกาศล่าสุดของทางการก่อนใช้ผลคำนวณ';
+  for (const node of document.querySelectorAll('.law-source')) {
+    node.textContent = LAW_META.taxYear + ' · ' + LAW_META.authority;
+    node.title = LAW_META.officialUrl;
+  }
+}
+document.addEventListener('visibilitychange', updateLawNotice);
+window.addEventListener('pageshow', updateLawNotice);
+
 function translate() {
+  updateLawNotice();
   const code = currentLang();
   const t = messages[code];
   document.documentElement.lang = code;
@@ -1602,9 +1683,10 @@ function render() {
   el('wageUp').textContent = '+' + stepDelta.toLocaleString('en-US');
 
   const wageInput = el('wage');
-  wageInput.min = isMonthly ? '1000' : '100';
-  wageInput.max = isMonthly ? '2000000' : '100000';
-  wageInput.step = isMonthly ? '500' : '50';
+  wageInput.min = isMonthly ? '1000' : '33.33';
+  wageInput.max = isMonthly ? '3000000' : '100000';
+  wageInput.step = '0.01';
+  if (state.monthlyBasis) el('wageLabel').textContent += ' ≈ (' + state.monthlyBasis.toLocaleString('en-US') + ' ÷ 30)';
   if (document.activeElement !== wageInput) wageInput.value = String(state.wage);
 
   // Active button states
@@ -1638,6 +1720,13 @@ function render() {
   if (document.activeElement !== startInput) startInput.value = state.startDate;
   if (document.activeElement !== endInput) endInput.value = state.endDate;
 
+  const badWage = !wageInput.validity.valid;
+  el('wageError').hidden = !badWage;
+  const incomplete = badWage || (showDates && !result.tenure?.valid);
+  document.querySelector('.hero-card').hidden = incomplete;
+  document.querySelector('.chart-card').hidden = incomplete;
+  el('copySummary').disabled = incomplete;
+  endInput.setAttribute('aria-invalid', String(showDates && !result.tenure?.valid));
   if (showDates && result.tenure) {
     if (!result.tenure.valid) {
       el('tenureSummary').textContent = t.tenureInvalid;
@@ -1669,15 +1758,15 @@ function render() {
   renderLadderChart(result);
 }
 
+// Switching display units alone must not compound whole-baht rounding.
 // Event wiring
 for (const btn of document.querySelectorAll('[data-wage-mode]')) {
   btn.onclick = () => {
     const nextMode = btn.dataset.wageMode;
     if (nextMode === state.wageMode) return;
-    const convertedWage = nextMode === 'daily'
-      ? Math.round(state.wage / 30)
-      : Math.round(state.wage * 30);
-    state = normalizeConfig({ ...state, wageMode: nextMode, wage: convertedWage });
+    const basis = state.wageMode === 'monthly' ? state.wage : state.monthlyBasis ?? state.wage * 30;
+    state = normalizeConfig({ ...state, wageMode: nextMode, monthlyBasis: basis,
+      wage: nextMode === 'daily' ? basis / 30 : basis });
     saveState();
     render();
   };
@@ -1711,7 +1800,7 @@ el('tierSvg').onclick = e => {
 };
 
 function updateWage(next) {
-  state = normalizeConfig({ ...state, wage: next });
+  state = normalizeConfig({ ...state, wage: next, monthlyBasis: null });
   saveState();
   render();
 }
@@ -1725,20 +1814,22 @@ el('wageUp').onclick = () => {
   updateWage(state.wage + delta);
 };
 el('wage').oninput = () => {
+  if (!el('wage').validity.valid) {
+    el('wageError').textContent = el('wage').min + '–' + el('wage').max + ' THB';
+    render();
+    return;
+  }
   const v = Number(el('wage').value);
-  const min = state.wageMode === 'monthly' ? 1000 : 100;
+  const min = state.wageMode === 'monthly' ? 1000 : 33.33;
   if (Number.isFinite(v) && v >= min) updateWage(v);
 };
-el('wage').onblur = () => { el('wage').value = String(state.wage); };
 
-el('startDate').onchange = () => {
-  if (!el('startDate').value) return;
+el('startDate').oninput = () => {
   state = normalizeConfig({ ...state, startDate: el('startDate').value });
   saveState();
   render();
 };
-el('endDate').onchange = () => {
-  if (!el('endDate').value) return;
+el('endDate').oninput = () => {
   state = normalizeConfig({ ...state, endDate: el('endDate').value });
   saveState();
   render();

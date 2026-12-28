@@ -1,5 +1,20 @@
 'use strict';
 
+// Annual review is a maintenance checkpoint, not a statutory sunset.
+const LAW_META = Object.freeze({
+  region: 'TH',
+  taxYear: 2026,
+  effectiveFrom: '2023-01-01',
+  reviewDue: '2026-12-31',
+  authority: "กรมสรรพากร · 394",
+  officialUrl: 'https://www.rd.go.th/2502.html'
+});
+
+function needsLawReview(now = new Date()) {
+  // Both jurisdictions use UTC+7, including at the year boundary.
+  return new Date(now.getTime() + 7 * 3600000).toISOString().slice(0, 10) > LAW_META.reviewDue;
+}
+
 // Thailand Labour Protection Act B.E. 2541 (as amended B.E. 2562) Section 118: 6 statutory tiers.
 const SEVERANCE_TIERS = Object.freeze([
   { id: 't1', tier: 1, minDays: 120, minYears: 0, maxYears: 1, payDays: 30, labelKey: 'tier1' },
@@ -108,17 +123,17 @@ function computeCalendarTenure(startIso, endIso) {
 function normalizeConfig(raw = {}) {
   const wageMode = raw.wageMode === 'daily' ? 'daily' : 'monthly';
   const defaultWage = wageMode === 'daily' ? 1500 : 45000;
-  const maxWage = wageMode === 'daily' ? 100000 : 2000000;
-  const minWage = wageMode === 'daily' ? 100 : 1000;
+  const maxWage = wageMode === 'daily' ? 100000 : 3000000;
+  const minWage = wageMode === 'daily' ? 33.33 : 1000;
   const wageRaw = Number(raw.wage);
-  const wage = Number.isFinite(wageRaw) ? Math.min(maxWage, Math.max(minWage, Math.round(wageRaw))) : defaultWage;
+  const wage = Number.isFinite(wageRaw) ? Math.min(maxWage, Math.max(minWage, Math.round(wageRaw * 100) / 100)) : defaultWage;
 
   const inputMode = raw.inputMode === 'dates' ? 'dates' : 'tier';
   const selectedTierRaw = Number(raw.selectedTier);
   const selectedTier = Number.isInteger(selectedTierRaw) && selectedTierRaw >= 1 && selectedTierRaw <= 6 ? selectedTierRaw : 4;
 
-  const startDate = parseIsoDateUTC(raw.startDate) ? raw.startDate : '2020-01-01';
-  const endDate = parseIsoDateUTC(raw.endDate) ? raw.endDate : '2026-12-31';
+  const startDate = raw.startDate === undefined ? '2020-01-01' : parseIsoDateUTC(raw.startDate) ? raw.startDate : '';
+  const endDate = raw.endDate === undefined ? '2026-12-31' : parseIsoDateUTC(raw.endDate) ? raw.endDate : '';
 
   const taxRule = raw.taxRule === 'legacy1998' ? 'legacy1998' : 'reform2024';
   const terminationType = raw.terminationType === 'retirement' ? 'retirement' : 'involuntary';
@@ -126,6 +141,10 @@ function normalizeConfig(raw = {}) {
   return {
     schemaVersion: 1,
     wageMode,
+    // Keep the exact monthly basis while the daily field shows rounded satang.
+    monthlyBasis: wageMode === 'daily' && Number.isFinite(raw.monthlyBasis)
+      && Math.round(raw.monthlyBasis / 30 * 100) === Math.round(wage * 100)
+      ? raw.monthlyBasis : null,
     wage,
     inputMode,
     selectedTier,
@@ -138,7 +157,7 @@ function normalizeConfig(raw = {}) {
 
 function evaluateSeverance(rawConfig = {}) {
   const config = normalizeConfig(rawConfig);
-  const dailyWage = config.wageMode === 'monthly' ? config.wage / 30 : config.wage;
+  const dailyWage = config.wageMode === 'monthly' ? config.wage / 30 : (config.monthlyBasis ? config.monthlyBasis / 30 : config.wage);
   const rule = TAX_RULES[config.taxRule];
   const exemptCapThb = Math.min(dailyWage * rule.capDays, rule.capThb);
 
@@ -202,6 +221,7 @@ function evaluateSeverance(rawConfig = {}) {
 
 if (typeof module !== 'undefined') {
   module.exports = {
+    LAW_META, needsLawReview,
     SEVERANCE_TIERS,
     TAX_RULES,
     computeCalendarTenure,
