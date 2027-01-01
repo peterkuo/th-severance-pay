@@ -1,0 +1,49 @@
+{
+  "version": "1.0.0",
+  "sourceVersion": "calculator-kit-1.1.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/guardrails.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "TH-LPA-AMOUNT-001: THB money input with 2 decimal digits (satang), strict comma grouping",
+      "regional": true
+    },
+    "monthlyWageField": {
+      "kind": "field",
+      "basis": "TH-LPA-FIELD-WAGE-001: Monthly wage must stay in 1,000..3,000,000 THB; invalid retracts outputs and recovers",
+      "regional": true
+    },
+    "datesField": {
+      "kind": "field",
+      "basis": "TH-LPA-FIELD-DATES-001: Blank or reversed dates retract result cleanly and recover (default wage 45,000 THB)",
+      "regional": true
+    },
+    "sec118Day120Threshold": {
+      "kind": "boundary",
+      "basis": "TH-LPA-SEC118-120D: 119d -> 0d, 120d -> 30d, 121d -> 30d (inclusive)",
+      "regional": true
+    },
+    "reg394PitCap600k": {
+      "kind": "boundary",
+      "basis": "TH-RD-REG394-600K: At Tier 6 (400d), 45,000 THB hits exact 600,000 THB PIT exemption cap",
+      "regional": true
+    }
+  }
+}

@@ -1,0 +1,1380 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "th-severance-pay",
+  "cases": [
+    {
+      "id": "TH-LPA-SPOT-100D-ZERO",
+      "kind": "boundary",
+      "origin": "official-example",
+      "ruleVersion": "th-lpa118-reg394-2023-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "LAW-SPEC S1: DLPW LPA (No. 7) B.E. 2562 Sec. 118 (https://www.labour.go.th/)"
+      ],
+      "input": {
+        "wageMode": "monthly",
+        "wage": "30000",
+        "monthlyBasis": "0",
+        "inputMode": "dates",
+        "selectedTier": "4",
+        "startDate": "2026-01-01",
+        "endDate": "2026-04-10",
+        "taxRule": "reform2024",
+        "terminationType": "involuntary"
+      },
+      "expected": {
+        "activeTier": "0",
+        "payDays": "0",
+        "grossSeveranceSatang": "0",
+        "taxExemptSatang": "0",
+        "taxableExcessSatang": "0",
+        "taxStatus": "none",
+        "tenureTotalDays": "100",
+        "daysToNextTier": "20"
+      },
+      "derivation": [
+        "2026-01-01 to 2026-04-10 inclusive = 31 + 28 + 31 + 10 = 100 days (< 120d threshold) -> Tier 0, 0 days, 0 THB, 20 days to Tier 1"
+      ]
+    },
+    {
+      "id": "TH-LPA-SPOT-120D-30D",
+      "kind": "boundary",
+      "origin": "official-example",
+      "ruleVersion": "th-lpa118-reg394-2023-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "LAW-SPEC S1: DLPW LPA (No. 7) B.E. 2562 Sec. 118 (https://www.labour.go.th/)"
+      ],
+      "input": {
+        "wageMode": "monthly",
+        "wage": "30000",
+        "monthlyBasis": "0",
+        "inputMode": "dates",
+        "selectedTier": "4",
+        "startDate": "2026-01-01",
+        "endDate": "2026-04-30",
+        "taxRule": "reform2024",
+        "terminationType": "involuntary"
+      },
+      "expected": {
+        "activeTier": "1",
+        "payDays": "30",
+        "dailyWageSatang": "100000",
+        "grossSeveranceSatang": "3000000",
+        "taxExemptSatang": "3000000",
+        "taxableExcessSatang": "0",
+        "taxStatus": "taxFree",
+        "tenureTotalDays": "120"
+      },
+      "derivation": [
+        "2026-01-01 to 2026-04-30 inclusive = 31 + 28 + 31 + 30 = 120 days -> Tier 1 (30d)",
+        "30,000 / 30 * 30 = 30,000.00 THB (3,000,000 satang)"
+      ]
+    },
+    {
+      "id": "TH-LPA-SPOT-2Y-90D",
+      "kind": "normal",
+      "origin": "official-example",
+      "ruleVersion": "th-lpa118-reg394-2023-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "LAW-SPEC S1: DLPW LPA (No. 7) B.E. 2562 Sec. 118 (https://www.labour.go.th/)"
+      ],
+      "input": {
+        "wageMode": "monthly",
+        "wage": "30000",
+        "monthlyBasis": "0",
+        "inputMode": "dates",
+        "selectedTier": "4",
+        "startDate": "2024-01-01",
+        "endDate": "2025-12-31",
+        "taxRule": "reform2024",
+        "terminationType": "involuntary"
+      },
+      "expected": {
+        "activeTier": "2",
+        "payDays": "90",
+        "grossSeveranceSatang": "9000000",
+        "tenureYears": "2",
+        "tenureMonths": "0",
+        "tenureDays": "0",
+        "taxExemptSatang": "9000000",
+        "taxableExcessSatang": "0"
+      },
+      "derivation": [
+        "2024-01-01 to 2025-12-31 inclusive = exactly 2 full years (731 days incl. 2024 leap day) -> Tier 2 (90d)",
+        "30,000 / 30 * 90 = 90,000.00 THB"
+      ]
+    },
+    {
+      "id": "TH-LPA-SPOT-5Y-180D",
+      "kind": "normal",
+      "origin": "official-example",
+      "ruleVersion": "th-lpa118-reg394-2023-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "LAW-SPEC S1: DLPW LPA (No. 7) B.E. 2562 Sec. 118 (https://www.labour.go.th/)"
+      ],
+      "input": {
+        "wageMode": "monthly",
+        "wage": "30000",
+        "monthlyBasis": "0",
+        "inputMode": "dates",
+        "selectedTier": "4",
+        "startDate": "2021-01-01",
+        "endDate": "2025-12-31",
+        "taxRule": "reform2024",
+        "terminationType": "involuntary"
+      },
+      "expected": {
+        "activeTier": "3",
+        "payDays": "180",
+        "grossSeveranceSatang": "18000000",
+        "tenureYears": "5",
+        "tenureMonths": "0",
+        "tenureDays": "0",
+        "taxExemptSatang": "18000000",
+        "taxableExcessSatang": "0"
+      },
+      "derivation": [
+        "2021-01-01 to 2025-12-31 inclusive = exactly 5 full years -> Tier 3 (180d)",
+        "30,000 / 30 * 180 = 180,000.00 THB"
+      ]
+    },
+    {
+      "id": "TH-LPA-SPOT-20Y-400D",
+      "kind": "boundary",
+      "origin": "official-example",
+      "ruleVersion": "th-lpa118-reg394-2023-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "LAW-SPEC S1: DLPW LPA (No. 7) B.E. 2562 Sec. 118 (https://www.labour.go.th/)",
+        "LAW-SPEC S2: MOL Thailand Severance Guidelines (https://www.mol.go.th/)"
+      ],
+      "input": {
+        "wageMode": "monthly",
+        "wage": "30000",
+        "monthlyBasis": "0",
+        "inputMode": "dates",
+        "selectedTier": "4",
+        "startDate": "2006-01-01",
+        "endDate": "2025-12-31",
+        "taxRule": "reform2024",
+        "terminationType": "involuntary"
+      },
+      "expected": {
+        "activeTier": "6",
+        "payDays": "400",
+        "grossSeveranceSatang": "40000000",
+        "tenureYears": "20",
+        "tenureMonths": "0",
+        "tenureDays": "0",
+        "daysToNextTier": "0",
+        "taxExemptSatang": "40000000",
+        "taxableExcessSatang": "0"
+      },
+      "derivation": [
+        "2006-01-01 to 2025-12-31 inclusive = exactly 20 full years -> Tier 6 (400d)",
+        "30,000 / 30 * 400 = 400,000.00 THB; max tier reached so daysToNextTier = 0"
+      ]
+    },
+    {
+      "id": "TH-LPA-TIER1-30K",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "th-lpa118-reg394-2023-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "LAW-SPEC S1: DLPW LPA (No. 7) B.E. 2562 Sec. 118 (https://www.labour.go.th/)"
+      ],
+      "input": {
+        "wageMode": "monthly",
+        "wage": "30000",
+        "monthlyBasis": "0",
+        "inputMode": "tier",
+        "selectedTier": "1",
+        "startDate": "2020-01-01",
+        "endDate": "2026-12-31",
+        "taxRule": "reform2024",
+        "terminationType": "involuntary"
+      },
+      "expected": {
+        "payDays": "30",
+        "grossSeveranceSatang": "3000000"
+      },
+      "derivation": [
+        "Tier 1 = 30d; 1,000 * 30 = 30,000.00 THB"
+      ]
+    },
+    {
+      "id": "TH-LPA-TIER2-30K",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "th-lpa118-reg394-2023-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "LAW-SPEC S1: DLPW LPA (No. 7) B.E. 2562 Sec. 118 (https://www.labour.go.th/)"
+      ],
+      "input": {
+        "wageMode": "monthly",
+        "wage": "30000",
+        "monthlyBasis": "0",
+        "inputMode": "tier",
+        "selectedTier": "2",
+        "startDate": "2020-01-01",
+        "endDate": "2026-12-31",
+        "taxRule": "reform2024",
+        "terminationType": "involuntary"
+      },
+      "expected": {
+        "payDays": "90",
+        "grossSeveranceSatang": "9000000"
+      },
+      "derivation": [
+        "Tier 2 = 90d; 1,000 * 90 = 90,000.00 THB"
+      ]
+    },
+    {
+      "id": "TH-LPA-TIER3-30K",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "th-lpa118-reg394-2023-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "LAW-SPEC S1: DLPW LPA (No. 7) B.E. 2562 Sec. 118 (https://www.labour.go.th/)"
+      ],
+      "input": {
+        "wageMode": "monthly",
+        "wage": "30000",
+        "monthlyBasis": "0",
+        "inputMode": "tier",
+        "selectedTier": "3",
+        "startDate": "2020-01-01",
+        "endDate": "2026-12-31",
+        "taxRule": "reform2024",
+        "terminationType": "involuntary"
+      },
+      "expected": {
+        "payDays": "180",
+        "grossSeveranceSatang": "18000000"
+      },
+      "derivation": [
+        "Tier 3 = 180d; 1,000 * 180 = 180,000.00 THB"
+      ]
+    },
+    {
+      "id": "TH-LPA-TIER4-30K",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "th-lpa118-reg394-2023-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "LAW-SPEC S1: DLPW LPA (No. 7) B.E. 2562 Sec. 118 (https://www.labour.go.th/)"
+      ],
+      "input": {
+        "wageMode": "monthly",
+        "wage": "30000",
+        "monthlyBasis": "0",
+        "inputMode": "tier",
+        "selectedTier": "4",
+        "startDate": "2020-01-01",
+        "endDate": "2026-12-31",
+        "taxRule": "reform2024",
+        "terminationType": "involuntary"
+      },
+      "expected": {
+        "payDays": "240",
+        "grossSeveranceSatang": "24000000"
+      },
+      "derivation": [
+        "Tier 4 = 240d; 1,000 * 240 = 240,000.00 THB"
+      ]
+    },
+    {
+      "id": "TH-LPA-TIER5-30K",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "th-lpa118-reg394-2023-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "LAW-SPEC S1: DLPW LPA (No. 7) B.E. 2562 Sec. 118 (https://www.labour.go.th/)"
+      ],
+      "input": {
+        "wageMode": "monthly",
+        "wage": "30000",
+        "monthlyBasis": "0",
+        "inputMode": "tier",
+        "selectedTier": "5",
+        "startDate": "2020-01-01",
+        "endDate": "2026-12-31",
+        "taxRule": "reform2024",
+        "terminationType": "involuntary"
+      },
+      "expected": {
+        "payDays": "300",
+        "grossSeveranceSatang": "30000000"
+      },
+      "derivation": [
+        "Tier 5 = 300d; 1,000 * 300 = 300,000.00 THB"
+      ]
+    },
+    {
+      "id": "TH-LPA-TIER6-30K",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "th-lpa118-reg394-2023-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "LAW-SPEC S1: DLPW LPA (No. 7) B.E. 2562 Sec. 118 (https://www.labour.go.th/)"
+      ],
+      "input": {
+        "wageMode": "monthly",
+        "wage": "30000",
+        "monthlyBasis": "0",
+        "inputMode": "tier",
+        "selectedTier": "6",
+        "startDate": "2020-01-01",
+        "endDate": "2026-12-31",
+        "taxRule": "reform2024",
+        "terminationType": "involuntary"
+      },
+      "expected": {
+        "payDays": "400",
+        "grossSeveranceSatang": "40000000"
+      },
+      "derivation": [
+        "Tier 6 = 400d; 1,000 * 400 = 400,000.00 THB"
+      ]
+    },
+    {
+      "id": "TH-LPA-CAL-119D-VS-120D",
+      "kind": "boundary",
+      "origin": "historical-regression",
+      "ruleVersion": "th-lpa118-reg394-2023-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "LAW-SPEC S1: DLPW LPA (No. 7) B.E. 2562 Sec. 118 (https://www.labour.go.th/)"
+      ],
+      "input": {
+        "wageMode": "monthly",
+        "wage": "30000",
+        "monthlyBasis": "0",
+        "inputMode": "dates",
+        "selectedTier": "4",
+        "startDate": "2025-01-01",
+        "endDate": "2025-04-29",
+        "taxRule": "reform2024",
+        "terminationType": "involuntary"
+      },
+      "expected": {
+        "activeTier": "0",
+        "payDays": "0",
+        "tenureTotalDays": "119",
+        "daysToNextTier": "1",
+        "grossSeveranceSatang": "0"
+      },
+      "derivation": [
+        "2025-01-01 to 2025-04-29 inclusive = 31 + 28 + 31 + 29 = 119 days -> Tier 0, 1 day short of 120d"
+      ]
+    },
+    {
+      "id": "TH-LPA-CAL-SAME-DAY",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "th-lpa118-reg394-2023-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "LAW-SPEC S1: DLPW LPA (No. 7) B.E. 2562 Sec. 118 (https://www.labour.go.th/)"
+      ],
+      "input": {
+        "wageMode": "monthly",
+        "wage": "30000",
+        "monthlyBasis": "0",
+        "inputMode": "dates",
+        "selectedTier": "4",
+        "startDate": "2026-06-01",
+        "endDate": "2026-06-01",
+        "taxRule": "reform2024",
+        "terminationType": "involuntary"
+      },
+      "expected": {
+        "activeTier": "0",
+        "payDays": "0",
+        "tenureTotalDays": "1",
+        "tenureYears": "0",
+        "tenureMonths": "0",
+        "tenureDays": "1",
+        "daysToNextTier": "119"
+      },
+      "derivation": [
+        "Single day inclusive = 1 day -> Tier 0, 119 days left"
+      ]
+    },
+    {
+      "id": "TH-LPA-CAL-PRE-1Y",
+      "kind": "boundary",
+      "origin": "historical-regression",
+      "ruleVersion": "th-lpa118-reg394-2023-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "LAW-SPEC S1: DLPW LPA (No. 7) B.E. 2562 Sec. 118 (https://www.labour.go.th/)"
+      ],
+      "input": {
+        "wageMode": "monthly",
+        "wage": "30000",
+        "monthlyBasis": "0",
+        "inputMode": "dates",
+        "selectedTier": "4",
+        "startDate": "2025-01-01",
+        "endDate": "2025-12-30",
+        "taxRule": "reform2024",
+        "terminationType": "involuntary"
+      },
+      "expected": {
+        "activeTier": "1",
+        "payDays": "30",
+        "tenureTotalDays": "364",
+        "daysToNextTier": "1"
+      },
+      "derivation": [
+        "364 days inclusive -> still Tier 1 (30d), 1 day left to 1 year (Tier 2)"
+      ]
+    },
+    {
+      "id": "TH-LPA-CAL-AT-1Y",
+      "kind": "boundary",
+      "origin": "historical-regression",
+      "ruleVersion": "th-lpa118-reg394-2023-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "LAW-SPEC S1: DLPW LPA (No. 7) B.E. 2562 Sec. 118 (https://www.labour.go.th/)"
+      ],
+      "input": {
+        "wageMode": "monthly",
+        "wage": "30000",
+        "monthlyBasis": "0",
+        "inputMode": "dates",
+        "selectedTier": "4",
+        "startDate": "2025-01-01",
+        "endDate": "2025-12-31",
+        "taxRule": "reform2024",
+        "terminationType": "involuntary"
+      },
+      "expected": {
+        "activeTier": "2",
+        "payDays": "90",
+        "tenureTotalDays": "365",
+        "tenureYears": "1",
+        "tenureMonths": "0",
+        "tenureDays": "0"
+      },
+      "derivation": [
+        "365 days inclusive -> Tier 2 (90d)"
+      ]
+    },
+    {
+      "id": "TH-LPA-CAL-PRE-3Y",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "th-lpa118-reg394-2023-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "LAW-SPEC S1: DLPW LPA (No. 7) B.E. 2562 Sec. 118 (https://www.labour.go.th/)"
+      ],
+      "input": {
+        "wageMode": "monthly",
+        "wage": "30000",
+        "monthlyBasis": "0",
+        "inputMode": "dates",
+        "selectedTier": "4",
+        "startDate": "2023-03-15",
+        "endDate": "2026-03-13",
+        "taxRule": "reform2024",
+        "terminationType": "involuntary"
+      },
+      "expected": {
+        "activeTier": "2",
+        "payDays": "90",
+        "daysToNextTier": "1"
+      },
+      "derivation": [
+        "Inclusive 3y anniversary threshold for 2023-03-15 is 2026-03-14; 2026-03-13 is 1 day short -> Tier 2 (90d)"
+      ]
+    },
+    {
+      "id": "TH-LPA-CAL-AT-3Y",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "th-lpa118-reg394-2023-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "LAW-SPEC S1: DLPW LPA (No. 7) B.E. 2562 Sec. 118 (https://www.labour.go.th/)"
+      ],
+      "input": {
+        "wageMode": "monthly",
+        "wage": "30000",
+        "monthlyBasis": "0",
+        "inputMode": "dates",
+        "selectedTier": "4",
+        "startDate": "2023-03-15",
+        "endDate": "2026-03-14",
+        "taxRule": "reform2024",
+        "terminationType": "involuntary"
+      },
+      "expected": {
+        "activeTier": "3",
+        "payDays": "180",
+        "tenureYears": "3",
+        "tenureMonths": "0",
+        "tenureDays": "0"
+      },
+      "derivation": [
+        "2023-03-15 to 2026-03-14 inclusive = exactly 3 years -> Tier 3 (180d)"
+      ]
+    },
+    {
+      "id": "TH-LPA-CAL-AT-6Y",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "th-lpa118-reg394-2023-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "LAW-SPEC S1: DLPW LPA (No. 7) B.E. 2562 Sec. 118 (https://www.labour.go.th/)"
+      ],
+      "input": {
+        "wageMode": "monthly",
+        "wage": "30000",
+        "monthlyBasis": "0",
+        "inputMode": "dates",
+        "selectedTier": "4",
+        "startDate": "2020-01-01",
+        "endDate": "2025-12-31",
+        "taxRule": "reform2024",
+        "terminationType": "involuntary"
+      },
+      "expected": {
+        "activeTier": "4",
+        "payDays": "240",
+        "tenureYears": "6",
+        "tenureMonths": "0",
+        "tenureDays": "0"
+      },
+      "derivation": [
+        "2020-01-01 to 2025-12-31 inclusive = exactly 6 years -> Tier 4 (240d)"
+      ]
+    },
+    {
+      "id": "TH-LPA-CAL-AT-10Y",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "th-lpa118-reg394-2023-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "LAW-SPEC S1: DLPW LPA (No. 7) B.E. 2562 Sec. 118 (https://www.labour.go.th/)"
+      ],
+      "input": {
+        "wageMode": "monthly",
+        "wage": "30000",
+        "monthlyBasis": "0",
+        "inputMode": "dates",
+        "selectedTier": "4",
+        "startDate": "2016-01-01",
+        "endDate": "2025-12-31",
+        "taxRule": "reform2024",
+        "terminationType": "involuntary"
+      },
+      "expected": {
+        "activeTier": "5",
+        "payDays": "300",
+        "tenureYears": "10",
+        "tenureMonths": "0",
+        "tenureDays": "0"
+      },
+      "derivation": [
+        "2016-01-01 to 2025-12-31 inclusive = exactly 10 years -> Tier 5 (300d)"
+      ]
+    },
+    {
+      "id": "TH-LPA-CAL-PRE-20Y",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "th-lpa118-reg394-2023-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "LAW-SPEC S1: DLPW LPA (No. 7) B.E. 2562 Sec. 118 (https://www.labour.go.th/)"
+      ],
+      "input": {
+        "wageMode": "monthly",
+        "wage": "30000",
+        "monthlyBasis": "0",
+        "inputMode": "dates",
+        "selectedTier": "4",
+        "startDate": "2006-01-01",
+        "endDate": "2025-12-30",
+        "taxRule": "reform2024",
+        "terminationType": "involuntary"
+      },
+      "expected": {
+        "activeTier": "5",
+        "payDays": "300",
+        "daysToNextTier": "1"
+      },
+      "derivation": [
+        "1 day before 20-year anniversary -> Tier 5 (300d)"
+      ]
+    },
+    {
+      "id": "TH-LPA-LEAP-FEB29-CLAMP",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "th-lpa118-reg394-2023-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "LAW-SPEC S1: DLPW LPA (No. 7) B.E. 2562 Sec. 118 (https://www.labour.go.th/)"
+      ],
+      "input": {
+        "wageMode": "monthly",
+        "wage": "30000",
+        "monthlyBasis": "0",
+        "inputMode": "dates",
+        "selectedTier": "4",
+        "startDate": "2024-02-29",
+        "endDate": "2025-02-27",
+        "taxRule": "reform2024",
+        "terminationType": "involuntary"
+      },
+      "expected": {
+        "activeTier": "2",
+        "payDays": "90",
+        "tenureTotalDays": "365",
+        "tenureYears": "0",
+        "tenureMonths": "11",
+        "tenureDays": "30"
+      },
+      "derivation": [
+        "Feb 29 start clamps 1y anniversary in non-leap 2025 to 2025-02-28; minus 1 day inclusive = 2025-02-27 -> Tier 2 (90d), 365 total days",
+        "Calendar Y/M/D borrow (2025-02-28 minus 2024-02-29) yields 0y 11m 30d (31 days in Jan - 1)"
+      ]
+    },
+    {
+      "id": "TH-LPA-LEAP-FEB29-PRE",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "th-lpa118-reg394-2023-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "LAW-SPEC S1: DLPW LPA (No. 7) B.E. 2562 Sec. 118 (https://www.labour.go.th/)"
+      ],
+      "input": {
+        "wageMode": "monthly",
+        "wage": "30000",
+        "monthlyBasis": "0",
+        "inputMode": "dates",
+        "selectedTier": "4",
+        "startDate": "2024-02-29",
+        "endDate": "2025-02-26",
+        "taxRule": "reform2024",
+        "terminationType": "involuntary"
+      },
+      "expected": {
+        "activeTier": "1",
+        "payDays": "30",
+        "tenureTotalDays": "364",
+        "daysToNextTier": "1"
+      },
+      "derivation": [
+        "1 day before clamped Feb 28 anniversary threshold (2025-02-27) -> Tier 1 (30d)"
+      ]
+    },
+    {
+      "id": "TH-LPA-LEAP-YEAR-120D",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "th-lpa118-reg394-2023-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "LAW-SPEC S1: DLPW LPA (No. 7) B.E. 2562 Sec. 118 (https://www.labour.go.th/)"
+      ],
+      "input": {
+        "wageMode": "monthly",
+        "wage": "30000",
+        "monthlyBasis": "0",
+        "inputMode": "dates",
+        "selectedTier": "4",
+        "startDate": "2024-01-01",
+        "endDate": "2024-04-29",
+        "taxRule": "reform2024",
+        "terminationType": "involuntary"
+      },
+      "expected": {
+        "activeTier": "1",
+        "payDays": "30",
+        "tenureTotalDays": "120"
+      },
+      "derivation": [
+        "Leap year 2024: 31 + 29 + 31 + 29 = 120 days inclusive -> Tier 1 (30d)"
+      ]
+    },
+    {
+      "id": "TH-LPA-CENTURY-2100-NONLEAP",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "th-lpa118-reg394-2023-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "LAW-SPEC S1: DLPW LPA (No. 7) B.E. 2562 Sec. 118 (https://www.labour.go.th/)"
+      ],
+      "input": {
+        "wageMode": "monthly",
+        "wage": "30000",
+        "monthlyBasis": "0",
+        "inputMode": "dates",
+        "selectedTier": "4",
+        "startDate": "2096-02-29",
+        "endDate": "2100-02-28",
+        "taxRule": "reform2024",
+        "terminationType": "involuntary"
+      },
+      "expected": {
+        "activeTier": "3",
+        "payDays": "180",
+        "tenureTotalDays": "1461"
+      },
+      "derivation": [
+        "2100 is non-leap century year (divisible by 100, not 400): Feb 2096 (1) + 2097..2100 (365*3 + 31 + 28) = 1461 days, 4 full years -> Tier 3 (180d)"
+      ]
+    },
+    {
+      "id": "TH-LPA-DEFAULT-45K-T4",
+      "kind": "normal",
+      "origin": "historical-regression",
+      "ruleVersion": "th-lpa118-reg394-2023-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "LAW-SPEC S1: DLPW LPA (No. 7) B.E. 2562 Sec. 118 (https://www.labour.go.th/)",
+        "Thai RD Ministerial Regulation No. 394 B.E. 2567 (https://www.rd.go.th/2502.html)"
+      ],
+      "input": {
+        "wageMode": "monthly",
+        "wage": "45000",
+        "monthlyBasis": "0",
+        "inputMode": "tier",
+        "selectedTier": "4",
+        "startDate": "2020-01-01",
+        "endDate": "2026-12-31",
+        "taxRule": "reform2024",
+        "terminationType": "involuntary"
+      },
+      "expected": {
+        "dailyWageSatang": "150000",
+        "grossSeveranceSatang": "36000000",
+        "exemptCapSatang": "60000000",
+        "taxExemptSatang": "36000000",
+        "taxableExcessSatang": "0",
+        "taxStatus": "taxFree"
+      },
+      "derivation": [
+        "45,000 / 30 = 1,500 THB/day; 240d = 360,000.00 THB <= 600,000 THB cap -> 100% exempt"
+      ]
+    },
+    {
+      "id": "TH-LPA-REG394-EXACT-600K",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "th-lpa118-reg394-2023-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "LAW-SPEC S1: DLPW LPA (No. 7) B.E. 2562 Sec. 118 (https://www.labour.go.th/)",
+        "Thai RD Ministerial Regulation No. 394 B.E. 2567 (https://www.rd.go.th/2502.html)"
+      ],
+      "input": {
+        "wageMode": "monthly",
+        "wage": "45000",
+        "monthlyBasis": "0",
+        "inputMode": "tier",
+        "selectedTier": "6",
+        "startDate": "2020-01-01",
+        "endDate": "2026-12-31",
+        "taxRule": "reform2024",
+        "terminationType": "involuntary"
+      },
+      "expected": {
+        "grossSeveranceSatang": "60000000",
+        "exemptCapSatang": "60000000",
+        "taxExemptSatang": "60000000",
+        "taxableExcessSatang": "0",
+        "taxStatus": "taxFree"
+      },
+      "derivation": [
+        "45,000 / 30 * 400 = 600,000.00 THB exact == Min. Reg. No. 394 cap -> 0 excess, taxFree"
+      ]
+    },
+    {
+      "id": "TH-LPA-REG394-HIGH-EARNER-CAP",
+      "kind": "boundary",
+      "origin": "historical-regression",
+      "ruleVersion": "th-lpa118-reg394-2023-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "LAW-SPEC S1: DLPW LPA (No. 7) B.E. 2562 Sec. 118 (https://www.labour.go.th/)",
+        "Thai RD Ministerial Regulation No. 394 B.E. 2567 (https://www.rd.go.th/2502.html)"
+      ],
+      "input": {
+        "wageMode": "monthly",
+        "wage": "90000",
+        "monthlyBasis": "0",
+        "inputMode": "tier",
+        "selectedTier": "4",
+        "startDate": "2020-01-01",
+        "endDate": "2026-12-31",
+        "taxRule": "reform2024",
+        "terminationType": "involuntary"
+      },
+      "expected": {
+        "dailyWageSatang": "300000",
+        "grossSeveranceSatang": "72000000",
+        "exemptCapSatang": "60000000",
+        "taxExemptSatang": "60000000",
+        "taxableExcessSatang": "12000000",
+        "taxStatus": "partialTax"
+      },
+      "derivation": [
+        "90,000 / 30 = 3,000 THB/day; 240d = 720,000 THB; cap = min(1,200,000, 600,000) = 600,000 THB; excess = 120,000 THB"
+      ]
+    },
+    {
+      "id": "TH-LPA-LEGACY126-CAP",
+      "kind": "boundary",
+      "origin": "historical-regression",
+      "ruleVersion": "th-lpa118-reg394-2023-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "LAW-SPEC S1: DLPW LPA (No. 7) B.E. 2562 Sec. 118 (https://www.labour.go.th/)",
+        "Thai RD Legacy Ministerial Regulation No. 126 baseline"
+      ],
+      "input": {
+        "wageMode": "monthly",
+        "wage": "90000",
+        "monthlyBasis": "0",
+        "inputMode": "tier",
+        "selectedTier": "4",
+        "startDate": "2020-01-01",
+        "endDate": "2026-12-31",
+        "taxRule": "legacy1998",
+        "terminationType": "involuntary"
+      },
+      "expected": {
+        "exemptCapSatang": "30000000",
+        "taxExemptSatang": "30000000",
+        "taxableExcessSatang": "42000000",
+        "taxStatus": "partialTax"
+      },
+      "derivation": [
+        "Legacy Min. Reg. No. 126: cap = min(900,000, 300,000) = 300,000 THB; excess = 720,000 - 300,000 = 420,000 THB"
+      ]
+    },
+    {
+      "id": "TH-LPA-LEGACY126-300DAY-BINDING",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "th-lpa118-reg394-2023-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "LAW-SPEC S1: DLPW LPA (No. 7) B.E. 2562 Sec. 118 (https://www.labour.go.th/)",
+        "Thai RD Legacy Ministerial Regulation No. 126 baseline"
+      ],
+      "input": {
+        "wageMode": "daily",
+        "wage": "500",
+        "monthlyBasis": "0",
+        "inputMode": "tier",
+        "selectedTier": "6",
+        "startDate": "2020-01-01",
+        "endDate": "2026-12-31",
+        "taxRule": "legacy1998",
+        "terminationType": "involuntary"
+      },
+      "expected": {
+        "grossSeveranceSatang": "20000000",
+        "exemptCapSatang": "15000000",
+        "taxExemptSatang": "15000000",
+        "taxableExcessSatang": "5000000",
+        "taxStatus": "partialTax"
+      },
+      "derivation": [
+        "Daily 500 THB * 400d = 200,000 THB; legacy cap = min(500 * 300, 300,000) = 150,000 THB -> excess = 50,000 THB"
+      ]
+    },
+    {
+      "id": "TH-LPA-RETIREMENT-EXCLUDED",
+      "kind": "normal",
+      "origin": "historical-regression",
+      "ruleVersion": "th-lpa118-reg394-2023-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "LAW-SPEC S1: DLPW LPA (No. 7) B.E. 2562 Sec. 118 (https://www.labour.go.th/)",
+        "LAW-SPEC S2: MOL Thailand Severance Guidelines (https://www.mol.go.th/)",
+        "Thai RD Ministerial Regulation No. 394 B.E. 2567 (https://www.rd.go.th/2502.html)"
+      ],
+      "input": {
+        "wageMode": "monthly",
+        "wage": "45000",
+        "monthlyBasis": "0",
+        "inputMode": "tier",
+        "selectedTier": "4",
+        "startDate": "2020-01-01",
+        "endDate": "2026-12-31",
+        "taxRule": "reform2024",
+        "terminationType": "retirement"
+      },
+      "expected": {
+        "grossSeveranceSatang": "36000000",
+        "taxExemptSatang": "0",
+        "taxableExcessSatang": "36000000",
+        "taxStatus": "noExemption"
+      },
+      "derivation": [
+        "Retirement / fixed-term expiry is excluded from Min. Reg. No. 394 exemption -> 0 exempt, 360,000 THB taxable"
+      ]
+    },
+    {
+      "id": "TH-LPA-RETIREMENT-UNDER-120D",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "th-lpa118-reg394-2023-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "LAW-SPEC S1: DLPW LPA (No. 7) B.E. 2562 Sec. 118 (https://www.labour.go.th/)"
+      ],
+      "input": {
+        "wageMode": "monthly",
+        "wage": "45000",
+        "monthlyBasis": "0",
+        "inputMode": "dates",
+        "selectedTier": "4",
+        "startDate": "2026-01-01",
+        "endDate": "2026-04-01",
+        "taxRule": "reform2024",
+        "terminationType": "retirement"
+      },
+      "expected": {
+        "activeTier": "0",
+        "payDays": "0",
+        "grossSeveranceSatang": "0",
+        "taxExemptSatang": "0",
+        "taxableExcessSatang": "0",
+        "taxStatus": "none"
+      },
+      "derivation": [
+        "Under 120d yields 0 severance -> taxStatus = none even when terminationType = retirement"
+      ]
+    },
+    {
+      "id": "TH-LPA-DAILY-500-T3",
+      "kind": "normal",
+      "origin": "historical-regression",
+      "ruleVersion": "th-lpa118-reg394-2023-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "LAW-SPEC S1: DLPW LPA (No. 7) B.E. 2562 Sec. 118 (https://www.labour.go.th/)"
+      ],
+      "input": {
+        "wageMode": "daily",
+        "wage": "500",
+        "monthlyBasis": "0",
+        "inputMode": "tier",
+        "selectedTier": "3",
+        "startDate": "2020-01-01",
+        "endDate": "2026-12-31",
+        "taxRule": "reform2024",
+        "terminationType": "involuntary"
+      },
+      "expected": {
+        "dailyWageSatang": "50000",
+        "grossSeveranceSatang": "9000000",
+        "taxExemptSatang": "9000000",
+        "taxableExcessSatang": "0"
+      },
+      "derivation": [
+        "Daily 500 THB * 180d = 90,000.00 THB exact"
+      ]
+    },
+    {
+      "id": "TH-LPA-MONTHLY-45500-EXACT",
+      "kind": "rounding-edge",
+      "origin": "historical-regression",
+      "ruleVersion": "th-lpa118-reg394-2023-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "LAW-SPEC S1: DLPW LPA (No. 7) B.E. 2562 Sec. 118 (https://www.labour.go.th/)"
+      ],
+      "input": {
+        "wageMode": "monthly",
+        "wage": "45500",
+        "monthlyBasis": "0",
+        "inputMode": "tier",
+        "selectedTier": "4",
+        "startDate": "2020-01-01",
+        "endDate": "2026-12-31",
+        "taxRule": "reform2024",
+        "terminationType": "involuntary"
+      },
+      "expected": {
+        "dailyWageSatang": "151667",
+        "grossSeveranceSatang": "36400000",
+        "taxExemptSatang": "36400000",
+        "taxableExcessSatang": "0"
+      },
+      "derivation": [
+        "45,500 / 30 = 1,516.666... (rounded display 1,516.67); exact rational 45,500 * 240 / 30 = 45,500 * 8 = 364,000.00 THB exact"
+      ]
+    },
+    {
+      "id": "TH-LPA-BASIS-PRESERVED-DAILY",
+      "kind": "rounding-edge",
+      "origin": "historical-regression",
+      "ruleVersion": "th-lpa118-reg394-2023-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "LAW-SPEC S1: DLPW LPA (No. 7) B.E. 2562 Sec. 118 (https://www.labour.go.th/)"
+      ],
+      "input": {
+        "wageMode": "daily",
+        "wage": "1516.67",
+        "monthlyBasis": "45500",
+        "inputMode": "tier",
+        "selectedTier": "4",
+        "startDate": "2020-01-01",
+        "endDate": "2026-12-31",
+        "taxRule": "reform2024",
+        "terminationType": "involuntary"
+      },
+      "expected": {
+        "dailyWageSatang": "151667",
+        "grossSeveranceSatang": "36400000"
+      },
+      "derivation": [
+        "daily=1516.67 matches round2(45500/30)=1516.67 -> retains exact monthlyBasis 45,500 -> 364,000.00 THB exact (not 364,000.80)"
+      ]
+    },
+    {
+      "id": "TH-LPA-FLOAT-BUG-1142115-15",
+      "kind": "rounding-edge",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "th-lpa118-reg394-2023-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "LAW-SPEC S1: DLPW LPA (No. 7) B.E. 2562 Sec. 118 (https://www.labour.go.th/)"
+      ],
+      "input": {
+        "wageMode": "daily",
+        "wage": "38070.51",
+        "monthlyBasis": "1142115.15",
+        "inputMode": "dates",
+        "selectedTier": "4",
+        "startDate": "2008-08-13",
+        "endDate": "2022-05-15",
+        "taxRule": "reform2024",
+        "terminationType": "retirement"
+      },
+      "expected": {
+        "activeTier": "5",
+        "payDays": "300",
+        "dailyWageSatang": "3807051",
+        "grossSeveranceSatang": "1142115150",
+        "taxExemptSatang": "0",
+        "taxableExcessSatang": "1142115150",
+        "taxStatus": "noExemption"
+      },
+      "derivation": [
+        "Exact rational 1,142,115.15 / 30 = 38,070.505 -> HALF_UP 38,070.51 matches wage (legacy IEEE-754 float got 3807050.4999999995 and wrongly dropped monthlyBasis, producing 11,421,153.00 instead of 11,421,151.50)",
+        "1,142,115.15 * 300 / 30 = 11,421,151.50 THB exact"
+      ]
+    },
+    {
+      "id": "TH-LPA-BASIS-MISMATCH-IGNORED",
+      "kind": "rounding-edge",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "th-lpa118-reg394-2023-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "LAW-SPEC S1: DLPW LPA (No. 7) B.E. 2562 Sec. 118 (https://www.labour.go.th/)"
+      ],
+      "input": {
+        "wageMode": "daily",
+        "wage": "1500",
+        "monthlyBasis": "45500",
+        "inputMode": "tier",
+        "selectedTier": "4",
+        "startDate": "2020-01-01",
+        "endDate": "2026-12-31",
+        "taxRule": "reform2024",
+        "terminationType": "involuntary"
+      },
+      "expected": {
+        "dailyWageSatang": "150000",
+        "grossSeveranceSatang": "36000000"
+      },
+      "derivation": [
+        "monthlyBasis=45500 -> 1516.67 !== daily 1500 -> ignored, uses exact daily 1,500 * 240 = 360,000.00 THB"
+      ]
+    },
+    {
+      "id": "TH-LPA-MIN-MONTHLY-1000",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "th-lpa118-reg394-2023-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "LAW-SPEC S1: DLPW LPA (No. 7) B.E. 2562 Sec. 118 (https://www.labour.go.th/)"
+      ],
+      "input": {
+        "wageMode": "monthly",
+        "wage": "1000",
+        "monthlyBasis": "0",
+        "inputMode": "tier",
+        "selectedTier": "1",
+        "startDate": "2020-01-01",
+        "endDate": "2026-12-31",
+        "taxRule": "reform2024",
+        "terminationType": "involuntary"
+      },
+      "expected": {
+        "dailyWageSatang": "3333",
+        "grossSeveranceSatang": "100000"
+      },
+      "derivation": [
+        "Minimum monthly 1,000 THB * 30 / 30 = 1,000.00 THB exact (daily display 33.33)"
+      ]
+    },
+    {
+      "id": "TH-LPA-MAX-MONTHLY-3M",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "th-lpa118-reg394-2023-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "LAW-SPEC S1: DLPW LPA (No. 7) B.E. 2562 Sec. 118 (https://www.labour.go.th/)",
+        "Thai RD Ministerial Regulation No. 394 B.E. 2567 (https://www.rd.go.th/2502.html)"
+      ],
+      "input": {
+        "wageMode": "monthly",
+        "wage": "3000000",
+        "monthlyBasis": "0",
+        "inputMode": "tier",
+        "selectedTier": "6",
+        "startDate": "2020-01-01",
+        "endDate": "2026-12-31",
+        "taxRule": "reform2024",
+        "terminationType": "involuntary"
+      },
+      "expected": {
+        "dailyWageSatang": "10000000",
+        "grossSeveranceSatang": "4000000000",
+        "exemptCapSatang": "60000000",
+        "taxExemptSatang": "60000000",
+        "taxableExcessSatang": "3940000000",
+        "taxStatus": "partialTax"
+      },
+      "derivation": [
+        "Max monthly 3,000,000 THB -> 100,000/day * 400d = 40,000,000.00 THB; exempt 600,000; excess 39,400,000.00 THB"
+      ]
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "basis": "TH-LPA-AMOUNT-001: THB money input with 2 decimal digits (satang), strict comma grouping",
+      "digits": 2,
+      "decimal": ".",
+      "group": ",",
+      "allowGrouping": true,
+      "signed": false,
+      "empty": null,
+      "zero": 0,
+      "min": "0",
+      "max": "300000000",
+      "grouped": [
+        "45,000.50",
+        4500050
+      ],
+      "extra": [
+        [
+          "1,23",
+          null
+        ],
+        [
+          "45000.123",
+          null
+        ],
+        [
+          "-500",
+          null
+        ],
+        [
+          "3000000.00",
+          300000000
+        ],
+        [
+          "3000000.01",
+          null
+        ]
+      ]
+    },
+    "fields": {
+      "monthlyWageField": {
+        "basis": "TH-LPA-FIELD-WAGE-001: Monthly wage must stay in 1,000..3,000,000 THB; invalid retracts outputs and recovers",
+        "field": "wage",
+        "outputId": "grossSeveranceSatang",
+        "valid": [
+          "45000",
+          36000000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "999.99",
+            null
+          ],
+          [
+            "3000000.01",
+            null
+          ],
+          [
+            "-1000",
+            null
+          ],
+          [
+            "45000.123",
+            null
+          ],
+          [
+            "30000",
+            24000000
+          ],
+          [
+            "45000",
+            36000000
+          ]
+        ]
+      },
+      "datesField": {
+        "basis": "TH-LPA-FIELD-DATES-001: Blank or reversed dates retract result cleanly and recover (default wage 45,000 THB)",
+        "field": "endDate",
+        "outputId": "grossSeveranceSatang",
+        "valid": [
+          {
+            "inputMode": "dates",
+            "startDate": "2026-01-01",
+            "endDate": "2026-04-30"
+          },
+          4500000
+        ],
+        "cases": [
+          [
+            {
+              "inputMode": "dates",
+              "startDate": "2026-01-01",
+              "endDate": ""
+            },
+            null
+          ],
+          [
+            {
+              "inputMode": "dates",
+              "startDate": "2026-01-01",
+              "endDate": "2025-12-31"
+            },
+            null
+          ],
+          [
+            {
+              "inputMode": "dates",
+              "startDate": "2026-01-01",
+              "endDate": "2026-02-30"
+            },
+            null
+          ],
+          [
+            {
+              "inputMode": "dates",
+              "startDate": "2026-01-01",
+              "endDate": "2026-04-29"
+            },
+            0
+          ],
+          [
+            {
+              "inputMode": "dates",
+              "startDate": "2026-01-01",
+              "endDate": "2026-04-30"
+            },
+            4500000
+          ]
+        ]
+      }
+    },
+    "boundaries": {
+      "sec118Day120Threshold": {
+        "basis": "TH-LPA-SEC118-120D: 119d -> 0d, 120d -> 30d, 121d -> 30d (inclusive)",
+        "field": "endDate",
+        "outputId": "payDays",
+        "before": [
+          {
+            "inputMode": "dates",
+            "startDate": "2026-01-01",
+            "endDate": "2026-04-29"
+          },
+          0
+        ],
+        "at": [
+          {
+            "inputMode": "dates",
+            "startDate": "2026-01-01",
+            "endDate": "2026-04-30"
+          },
+          30
+        ],
+        "after": [
+          {
+            "inputMode": "dates",
+            "startDate": "2026-01-01",
+            "endDate": "2026-05-01"
+          },
+          30
+        ]
+      },
+      "reg394PitCap600k": {
+        "basis": "TH-RD-REG394-600K: At Tier 6 (400d), 45,000 THB hits exact 600,000 THB PIT exemption cap",
+        "field": "wage",
+        "outputId": "taxableExcessSatang",
+        "before": [
+          {
+            "wage": "44999",
+            "selectedTier": "6",
+            "taxRule": "reform2024"
+          },
+          0
+        ],
+        "at": [
+          {
+            "wage": "45000",
+            "selectedTier": "6",
+            "taxRule": "reform2024"
+          },
+          0
+        ],
+        "after": [
+          {
+            "wage": "45001",
+            "selectedTier": "6",
+            "taxRule": "reform2024"
+          },
+          1333
+        ]
+      }
+    }
+  }
+}
